@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Toolbox - Calories | Website | Lensa</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #111;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(90deg, #2c3e50, #3498db);
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 20px;
+      background-color: #1e1e1e;
+      border-radius: 10px;
+      box-shadow: 0 0 20px #000;
+    }
+
+    label, select, input, button {
+      display: block;
+      margin: 15px 0;
+      width: 100%;
+    }
+
+    select, input, button {
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      font-size: 1rem;
+    }
+
+    button {
+      background: #3498db;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2980b9;
+    }
+
+    .chat-box {
+      margin-top: 20px;
+      background: #222;
+      padding: 15px;
+      border-radius: 10px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .chat-box p {
+      margin: 10px 0;
+    }
+
+    .downloads a {
+      display: block;
+      margin: 10px 0;
+      color: #00f2ff;
+      text-decoration: none;
+    }
+
+    .downloads a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🔥 AI Toolbox: Calories, Websites & Lensa</h1>
+  </header>
+  <main>
+    <label for="aiSelect">Choose your AI:</label>
+    <select id="aiSelect">
+      <option value="calories">Calories AI 🍎</option>
+      <option value="website">Website Builder AI 💻</option>
+      <option value="lensa">Lensa AI 🎨</option>
+    </select>
+
+    <label for="userInput">Type your question/request:</label>
+    <input id="userInput" type="text" placeholder="e.g. How many calories in a pizza?" />
+
+    <button onclick="sendToAI()">Ask AI</button>
+
+    <div class="chat-box" id="chatBox">
+      <p><strong>AI:</strong> Hello! Ask me anything 💬</p>
+    </div>
+
+    <h3>🚀 Extra Downloads</h3>
+    <div class="downloads">
+      <a href="https://singingfiles.com/show.php?l=0&u=2434525&id=68831" target="_blank">Download Tool #1</a>
+      <a href="https://singingfiles.com/show.php?l=0&u=2434525&id=68653" target="_blank">Download Tool #2</a>
+      <a href="https://singingfiles.com/show.php?l=0&u=2434525&id=67666" target="_blank">Download Tool #3</a>
+      <a href="https://singingfiles.com/show.php?l=0&u=2434525&id=68653" target="_blank">Download Tool #4</a>
+    </div>
+  </main>
+
+  <script>
+    const apiKey = "AIzaSyBtwn-xonf0MdG5xXXTgeGbCd32sxejCXM";
+    const model = "gemini-pro";
+
+    async function sendToAI() {
+      const aiType = document.getElementById("aiSelect").value;
+      const input = document.getElementById("userInput").value;
+      const chatBox = document.getElementById("chatBox");
+
+      if (!input) {
+        alert("Please type something!");
+        return;
+      }
+
+      const prefix = {
+        calories: "You are a smart calories tracker AI. Help with food calories & nutrition.",
+        website: "You are a genius web developer AI. Help users generate websites and HTML code.",
+        lensa: "You are a creative photo editor and face enhancement AI like Lensa. Describe how you'd enhance photos using AI."
+      };
+
+      const finalPrompt = `${prefix[aiType]}\n\nUser: ${input}\nAI:`;
+
+      chatBox.innerHTML += `<p><strong>You:</strong> ${input}</p>`;
+
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: finalPrompt }] }]
+        }),
+      });
+
+      const data = await res.json();
+
+      const aiReply = data.candidates?.[0]?.content?.parts?.[0]?.text || "❌ Error: No response from Gemini API.";
+
+      chatBox.innerHTML += `<p><strong>AI:</strong> ${aiReply}</p>`;
+      document.getElementById("userInput").value = "";
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+  </script>
+</body>
+</html>
